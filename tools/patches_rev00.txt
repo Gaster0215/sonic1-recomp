@@ -1,0 +1,66 @@
+# Hooks for Sonic the Hedgehog (Mega Drive) REV00, header checksum 264A.
+# Format:  ADDRESS | C code inserted before the instruction at ADDRESS
+#          ADDRESS ~ old => new   rewrites text inside the generated code of that instruction
+#
+# Widescreen.  The game's tile planes are 512 px wide; here the level drawing code is changed to a
+# 1024 px wide plane (128 tiles) that is kept in shadow buffers by the VDP emulation (see vdp.c), so
+# pictures up to ~800 px wide (32:9) have real level graphics.  wide_ext is the number of extra
+# pixels drawn on each side, opl_ext widens the object spawn window, wide_cull the sprite culling.
+
+# --- sprite building: object -> sprite tracking (for interpolation) and wider culling ---
+00D65E | hook_obj_begin(0, -1);
+00D698 | D[0] += wide_cull;
+00D700 | hook_obj_begin(A[0], D[5]); hook_obj_pos(A[0], (int16_t)D[3], (int16_t)D[2]);
+
+# --- Calc_VRAM_Pos: 128 tile wide plane (row stride $100, a block row is $200) ---
+006C20 | wide_x5();
+006C26 | { uint32_t y = D[4] & 0xF0u, x = D[5] & 0x3F0u, a = (y << 5) + (x >> 2); D[4] = (D[4] & ~0xFFFFu) | a; D[0] = 0x00030000u | a; goto L_006C3A; }
+
+# --- DrawBlocks_LR / _LR_2 (horizontal strip) ---
+006ADA | wide_x5(); wide_nblk(); wide_plane(1);
+006AE0 | D[7] = 0x1000000u;
+006AF2 | goto L_006AF6;
+006B02 | wide_plane(0);
+
+# --- DrawBlocks_TB / _TB_2 (vertical strip) ---
+006B06 | wide_x5(); wide_plane(1);
+006B0C | D[7] = 0x1000000u;
+006B1C | D[1] = (D[1] & ~0xFFFFu) | (((D[1] & 0xFFFFu) + 0x200u) & 0x1FFFu); goto L_006B24;
+006B30 | wide_plane(0);
+
+# --- ObjPosLoad: wider spawn window (the 62 out_of_range tests are rewritten automatically) ---
+00D934 ~ f_sub(0x80u, => f_sub(0x80u + opl_ext,
+00D9A0 ~ f_sub(0x80u, => f_sub(0x80u + opl_ext,
+00D9DA ~ f_add(0x300u, => f_add(0x300u + 2 * opl_ext,
+00D9FE ~ f_add(0x280u, => f_add(0x280u + opl_ext,
+00DA1E ~ f_sub(0x300u, => f_sub(0x300u + 2 * opl_ext,
+
+# --- BuildSpr_Draw: keep the full 16 bit sprite X (the game masks it to 9 bits, which would wrap
+#     everything more than 383 px right of the camera back onto the left side of a wide picture) ---
+00D786 ~ 0x1FFu & d => 0xFFFFu & d
+00D7D4 ~ 0x1FFu & d => 0xFFFFu & d
+00D81A ~ 0x1FFu & d => 0xFFFFu & d
+00D86E ~ 0x1FFu & d => 0xFFFFu & d
+
+# --- more than 80 sprites: BuildSprites writes its table into extra sprite RAM (0x800000, see core.c); the VDP
+#     emulation picks it up when the game DMAs the table.  sprites_max replaces the hardware limit of 80. ---
+00D662 | A[2] = 0x800000u; spram_active = 1;
+00D73A ~ f_cmp(0x50u, => f_cmp((uint32_t)sprites_max,
+00D762 ~ f_cmp(0x50u, => f_cmp((uint32_t)sprites_max,
+00D79E ~ f_cmp(0x50u, => f_cmp((uint32_t)sprites_max,
+00D7E4 ~ f_cmp(0x50u, => f_cmp((uint32_t)sprites_max,
+00D82A ~ f_cmp(0x50u, => f_cmp((uint32_t)sprites_max,
+01B27A ~ f_cmp(0x50u, => f_cmp((uint32_t)sprites_max,
+
+# --- special stage: SS_ShowLayout rotates and draws a ss_m x ss_m grid of 24 px blocks (16x16 originally);
+#     a wide picture needs a bigger grid, and the on-screen test is widened by ss_xext ---
+01B184 ~ f_add(0xFF4Cu, => f_add(ss_base,
+01B196 ~ f_add(0xFF4Cu, => f_add(ss_base,
+01B19A ~ s = 0xFu; => s = (uint32_t)(ss_m - 1);
+01B1BC ~ s = 0xFu; => s = (uint32_t)(ss_m - 1);
+01B208 ~ s = 0xFu; => s = (uint32_t)(ss_m - 1);
+01B20C ~ s = 0xFu; => s = (uint32_t)(ss_m - 1);
+01B26E ~ (uint32_t)(int32_t)112) => (uint32_t)(int32_t)(128 - ss_m))
+01B222 | { int v = (int16_t)D[3]; if (v < 112 - ss_xext || v >= 464 + ss_xext) goto L_01B268; goto L_01B22E; }
+# the bigger grid must stay centred on the same spot: start (ss_m - 16) / 2 cells further up and left
+01B204 | A[0] -= (uint32_t)((ss_m - 16) / 2) * 0x81u;

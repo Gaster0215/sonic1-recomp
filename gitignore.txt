@@ -1,0 +1,14 @@
+build/
+build_launcher/
+deps/
+game/
+*.bin
+*.md.rom
+*.gen
+*.smd
+generated_game.c
+launcher.ini
+launcher.log
+Sonic1Launcher.exe
+*.AppImage
+appimagetool

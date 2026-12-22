@@ -1,3 +1,9 @@
+# Sonic 1 Recomp
+
+A static recompiler and PC runtime for *Sonic the Hedgehog* (1991, Mega Drive, REV00) with uncapped frame rate, interpolated motion and any aspect ratio up to 32:9.
+
+> **You must supply your own legally obtained ROM.** This repository contains no Sega code, art, music or data, and the generated C code (which is derived from the ROM) must never be committed or distributed. The tool translates your ROM on your own machine at build time. This is an unofficial fan project, not affiliated with or endorsed by SEGA; "Sonic the Hedgehog" is a trademark of SEGA.
+
 # Sonic the Hedgehog (1991) - static recompilation with uncapped FPS and any aspect ratio
 
 A static recompiler (Motorola 68000 -> C) plus a small runtime (VDP, pad, timing, YM2612/PSG/Z80 audio, SDL2 window).
@@ -55,11 +61,14 @@ Controls: arrows = D-pad, Z = A, X = B, C = C, Enter = Start; game controllers a
 ## Special stage and sprite limit
 The special stage is widened too: its rotating block grid is enlarged to fill the whole picture, up to 32:9, and its background wraps seamlessly. To draw the extra blocks the sprite limit is raised from 80 to 120 sprites when `--max-aspect` is wider than 16:10. Narrower `--max-aspect` values use less.
 
-## Launcher (Windows)
-Run `build_launcher.bat` once (needs Visual Studio Build Tools and CMake). It makes `Sonic1Launcher.exe` in the project folder. Double-click it: an animated menu with Start / Settings / Rebuild / Exit.
+## Quick start (Windows)
+1. Download `Sonic1Recomp-Windows.zip` from the **Releases** page and extract it anywhere.
+2. Double-click `Sonic1Launcher.exe`, press **Start**, and pick your own Sonic the Hedgehog (1991, REV00) ROM.
+
+That is all: nothing to install or build by hand. The launcher does the rest.
 - **Start** asks for your ROM the first time, then downloads what it needs into `deps\` (portable Python, a portable clang/mingw compiler and SDL2 - about 250 MB, once), translates your ROM and compiles `game\sonic1.exe`, then starts the game. Later starts go straight into the game; it rebuilds by itself if the ROM or the project sources change.
 - **Settings** holds picture shape, widest shape, window size, frame limit, fullscreen, V-Sync and smooth motion (saved in `launcher.ini`).
 - **Controllers:** any Xbox-style pad (XInput) or other game controller works in the menus - d-pad or stick to move, A/Start to select, B to go back. Keyboard and mouse still work.
 - **Fullscreen:** press F11 or Alt+Enter (Esc leaves it), or use the maximize button; the picture scales to fit.
 - **Rebuild** starts the setup again. Problems are written to `launcher.log`.
-Needs Windows 10 or newer (it uses the built-in `tar.exe`) and an internet connection for the first run. The menu font is in `launcher/assets/font.ttf`.
+Needs Windows 10 or newer (it uses the built-in `tar.exe`) and an internet connection for the first run. Optional: put a pixel font at `launcher/assets/font.ttf` (the face name must be `Sonic Genesis/Mega Drive Font`, otherwise Consolas is used).
