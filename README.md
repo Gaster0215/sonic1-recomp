@@ -2,7 +2,7 @@
 
 A static recompiler and PC runtime for *Sonic the Hedgehog* (1991, Mega Drive, REV00) with uncapped frame rate, interpolated motion and any aspect ratio up to 32:9.
 
-> **You must supply your own legally obtained ROM.** This repository contains no Sega code, art, music or data, but the spinning rings are to make the launcher look more cool, and the generated C code (which is derived from the ROM) must never be committed or distributed. The tool translates your ROM on your own machine at build time. This is an unofficial fan project, not affiliated with or endorsed by SEGA; "Sonic the Hedgehog" is a trademark of SEGA.
+> **You must supply your own legally obtained ROM.** This repository contains no Sega game code, music or game data. The only Sega artwork is the ring sprites and icon in `launcher/`, used as fan-project decoration. The generated C code (which is derived from the ROM) must never be committed or distributed. The tool translates your ROM on your own machine at build time. This is an unofficial fan project, not affiliated with or endorsed by SEGA; "Sonic the Hedgehog" is a trademark of SEGA.
 
 # Sonic the Hedgehog (1991) - static recompilation with uncapped FPS and any aspect ratio
 
