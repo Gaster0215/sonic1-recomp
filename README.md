@@ -73,4 +73,13 @@ That is all: nothing to install or build by hand. The launcher does the rest.
 - **Rebuild** starts the setup again. Problems are written to `launcher.log`.
 Needs Windows 10 or newer (it uses the built-in `tar.exe`) and an internet connection for the first run. Optional: put a pixel font at `launcher/assets/font.ttf` (the face name must be `Sonic Genesis/Mega Drive Font`, otherwise Consolas is used).
 
+## Quick start (Linux / Steam Deck)
+1. Download `Sonic1_Recomp-x86_64.AppImage` from the **Releases** page.
+2. Make it executable (`chmod +x Sonic1_Recomp-x86_64.AppImage` or via Properties -> Permissions -> Executable) and open it.
+3. Press **Start** and pick your own Sonic the Hedgehog (1991, REV00) ROM.
+
+That is all: the launcher translates your ROM, compiles the game, and starts it automatically. Later starts go straight into the game, rebuilding only if the ROM or project sources change.
+- **Requirements:** Python 3 and a C compiler (`gcc`), which most Linux systems already include.
+- **Settings & Logs:** Saved in `launcher.ini` and `launcher.log` (same options, controller support, and `F11` / `Alt+Enter` fullscreen shortcuts as Windows).
+
 Built with assistance from Claude.
