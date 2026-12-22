@@ -62,7 +62,7 @@ Controls: arrows = D-pad, Z = A, X = B, C = C, Enter = Start; game controllers a
 The special stage is widened too: its rotating block grid is enlarged to fill the whole picture, up to 32:9, and its background wraps seamlessly. To draw the extra blocks the sprite limit is raised from 80 to 120 sprites when `--max-aspect` is wider than 16:10. Narrower `--max-aspect` values use less.
 
 ## Quick start (Windows)
-1. Download `Sonic1Recomp-Windows.zip` from the **Releases** page and extract it anywhere.
+1. Download `sonic1recomp_windows.zip` from the **Releases** page and extract it anywhere.
 2. Double-click `Sonic1Launcher.exe`, press **Start**, and pick your own Sonic the Hedgehog (1991, REV00) ROM.
 
 That is all: nothing to install or build by hand. The launcher does the rest.
