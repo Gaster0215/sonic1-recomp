@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36687514/README.md)
 # Sonic the Hedgehog (1991) - static recompilation with uncapped FPS and any aspect ratio
 
 A static recompiler (Motorola 68000 -> C) plus a small runtime (VDP, pad, timing, YM2612/PSG/Z80 audio, SDL2 window).
