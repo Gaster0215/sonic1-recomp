@@ -72,3 +72,5 @@ That is all: nothing to install or build by hand. The launcher does the rest.
 - **Fullscreen:** press F11 or Alt+Enter (Esc leaves it), or use the maximize button; the picture scales to fit.
 - **Rebuild** starts the setup again. Problems are written to `launcher.log`.
 Needs Windows 10 or newer (it uses the built-in `tar.exe`) and an internet connection for the first run. Optional: put a pixel font at `launcher/assets/font.ttf` (the face name must be `Sonic Genesis/Mega Drive Font`, otherwise Consolas is used).
+
+Built with assistance from Claude.
